@@ -83,6 +83,14 @@ public class TicTacToe {
         return slotNumber;
     }
 
+    // UC4: Convert slot number (1-9) to row and column indices
+    // Theoretical Concepts: Zero-based Indexing, Mathematical Mapping, Division and Modulo
+    static int[] convertSlotToIndices(int slot) {
+        int row = (slot - 1) / 3;  // Integer division: 1-3 -> 0, 4-6 -> 1, 7-9 -> 2
+        int col = (slot - 1) % 3;  // Modulo: gives remainder 0, 1, or 2
+        return new int[]{row, col};
+    }
+
     public static void main(String[] args) {
         char[][] board = new char[3][3];
 
@@ -94,8 +102,14 @@ public class TicTacToe {
         initializeBoard(board);
         displayBoard(board);
 
-        // UC3: Test user input
+        // UC3: Get user input
         int userSlot = getUserInput();
         System.out.println("Player " + currentPlayer + " selected slot: " + userSlot);
+
+        // UC4: Convert slot to row and column
+        int[] indices = convertSlotToIndices(userSlot);
+        int row = indices[0];
+        int col = indices[1];
+        System.out.println("Converted to Row: " + row + ", Column: " + col);
     }
 }
