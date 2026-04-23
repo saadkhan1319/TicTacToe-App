@@ -1,9 +1,12 @@
+import java.util.Scanner;
+
 public class TicTacToe {
     
     // Game state variables
     static int currentPlayer;
     static char player1Symbol;
     static char player2Symbol;
+    static Scanner scanner = new Scanner(System.in);
 
     // Initialize the board with '-'
     static void initializeBoard(char[][] board) {
@@ -55,6 +58,31 @@ public class TicTacToe {
         System.out.println("================================\n");
     }
 
+    // UC3: Get user input for slot number (1-9)
+    static int getUserInput() {
+        int slotNumber = -1;
+        boolean validInput = false;
+
+        while (!validInput) {
+            try {
+                System.out.print("Player " + currentPlayer + ", enter slot number (1-9): ");
+                slotNumber = scanner.nextInt();
+
+                // Validate input is between 1 and 9
+                if (slotNumber >= 1 && slotNumber <= 9) {
+                    validInput = true;
+                } else {
+                    System.out.println("Invalid input! Please enter a number between 1 and 9.");
+                }
+            } catch (Exception e) {
+                System.out.println("Invalid input! Please enter a valid integer between 1 and 9.");
+                scanner.nextLine(); // Clear invalid input from buffer
+            }
+        }
+
+        return slotNumber;
+    }
+
     public static void main(String[] args) {
         char[][] board = new char[3][3];
 
@@ -65,5 +93,9 @@ public class TicTacToe {
 
         initializeBoard(board);
         displayBoard(board);
+
+        // UC3: Test user input
+        int userSlot = getUserInput();
+        System.out.println("Player " + currentPlayer + " selected slot: " + userSlot);
     }
 }
