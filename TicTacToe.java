@@ -91,6 +91,24 @@ public class TicTacToe {
         return new int[]{row, col};
     }
 
+    // UC5: Validate if the move is valid (bounds checking and cell must be empty)
+    // Theoretical Concepts: Conditional Logic, Boundary Checking, Defensive Programming
+    static boolean isValidMove(char[][] board, int row, int col) {
+        // Check if row and column are within bounds (0-2)
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            System.out.println("Invalid move! Row and column must be between 0 and 2.");
+            return false;
+        }
+
+        // Check if the cell is empty
+        if (board[row][col] != '-') {
+            System.out.println("Invalid move! Cell is already occupied.");
+            return false;
+        }
+
+        return true;
+    }
+
     public static void main(String[] args) {
         char[][] board = new char[3][3];
 
@@ -111,5 +129,16 @@ public class TicTacToe {
         int row = indices[0];
         int col = indices[1];
         System.out.println("Converted to Row: " + row + ", Column: " + col);
+
+        // UC5: Validate the move
+        if (isValidMove(board, row, col)) {
+            // Place the symbol on the board
+            char symbol = (currentPlayer == 1) ? player1Symbol : player2Symbol;
+            board[row][col] = symbol;
+            System.out.println("Move accepted! Placing " + symbol + " at Row " + row + ", Col " + col);
+            displayBoard(board);
+        } else {
+            System.out.println("Move rejected!");
+        }
     }
 }
