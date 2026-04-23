@@ -116,6 +116,31 @@ public class TicTacToe {
         System.out.println("Move accepted! Placing " + symbol + " at Row " + row + ", Col " + col);
     }
 
+    // UC7: Generate a random valid move for the computer
+    // Theoretical Concepts: Random Generation, Loop Until Valid, Logic Reuse
+    static int[] getComputerMove(char[][] board) {
+        int slot;
+        int row = 0, col = 0;
+        boolean validMove = false;
+
+        while (!validMove) {
+            // Generate random slot between 1 and 9
+            slot = (int) (Math.random() * 9) + 1;
+            
+            // Convert slot to row and column
+            int[] indices = convertSlotToIndices(slot);
+            row = indices[0];
+            col = indices[1];
+
+            // Check if move is valid (reuses UC5 logic)
+            if (board[row][col] == '-') {
+                validMove = true;
+            }
+        }
+
+        return new int[]{row, col};
+    }
+
     public static void main(String[] args) {
         char[][] board = new char[3][3];
 
@@ -146,5 +171,19 @@ public class TicTacToe {
         } else {
             System.out.println("Move rejected!");
         }
+
+        // UC7: Demonstrate computer move
+        System.out.println("\n========== COMPUTER TURN ==========");
+        int computerPlayer = (currentPlayer == 1) ? 2 : 1;
+        System.out.println("Player " + computerPlayer + " is making a move...");
+        
+        int[] computerIndices = getComputerMove(board);
+        int compRow = computerIndices[0];
+        int compCol = computerIndices[1];
+        
+        char computerSymbol = (computerPlayer == 1) ? player1Symbol : player2Symbol;
+        updateBoard(board, compRow, compCol, computerSymbol);
+        displayBoard(board);
+        System.out.println("===================================\n");
     }
 }
