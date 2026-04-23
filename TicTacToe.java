@@ -109,6 +109,13 @@ public class TicTacToe {
         return true;
     }
 
+    // UC6: Update the board with the given symbol
+    // Theoretical Concepts: State Update, Array Indexing, Reusable Methods
+    static void updateBoard(char[][] board, int row, int col, char symbol) {
+        board[row][col] = symbol;
+        System.out.println("Move accepted! Placing " + symbol + " at Row " + row + ", Col " + col);
+    }
+
     public static void main(String[] args) {
         char[][] board = new char[3][3];
 
@@ -132,10 +139,9 @@ public class TicTacToe {
 
         // UC5: Validate the move
         if (isValidMove(board, row, col)) {
-            // Place the symbol on the board
+            // UC6: Update the board with the player's symbol
             char symbol = (currentPlayer == 1) ? player1Symbol : player2Symbol;
-            board[row][col] = symbol;
-            System.out.println("Move accepted! Placing " + symbol + " at Row " + row + ", Col " + col);
+            updateBoard(board, row, col, symbol);
             displayBoard(board);
         } else {
             System.out.println("Move rejected!");
